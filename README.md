@@ -93,10 +93,31 @@ With two SIDs the music starts at its lowest setting. With one SID, sound and mu
 - `devlog.md`: how the game was made.
 - `roadmap.md`: what's done and what's next.
 
+## Christmas edition
+
+`christmas/petscii-panic-xmas.d64` is PETSCII Panic! v05 for Christmas:
+
+- Santa hats on the peashooter, the wall-nut and the basic zombie, in the multicolor game and on the menu.
+- Snow everywhere: falling in the menu's lawn and settling on the grass, as sprites over both games, and a snow drift under the bottom lane.
+- The Christmas trailer (T on the menu): the huge lane only, with hats, snow that settles on the grass, and bursts of snow on the drums (on the bass with one SID).
+
+The snow routine is by Eyvind Ebsen. Merry Christmas, Eyvind!
+
+`christmas/src/` has the listings and the machine code source, and `christmas/prg/` the programs:
+
+| File | |
+| --- | --- |
+| `petsciipanic.bas` | the menu (loader) |
+| `panicmc.bas` | the game, multicolor graphics |
+| `panicpetscii.bas` | the game, original PETSCII |
+| `panicxmas.bas`, `panicxmas.asm` | the Christmas trailer: a short BASIC start, then machine code at $0C00 |
+| `panicsnow.asm` | the snow for the menu and the games, at $8800 |
+
 ## Credits
 
 - Design, code, graphics and music by m0nde.
 - Font copy trick by Eyvind Ebsen.
+- Snow routine by Eyvind Ebsen (Christmas edition).
 
 ## License
 
