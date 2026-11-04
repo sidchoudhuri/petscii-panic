@@ -137,3 +137,50 @@ From v01 every release carries its version, as in PETSCII Pit: the disk ID is th
 - The games and demos still run on their own and load the music themselves. The glyph showcase and the trailers need the menu run first.
 
 What's next is in `roadmap.md`.
+
+---
+
+## 2026-11-04: the autumn edition
+
+Right after a Christmas edition with Santa hats and snow, the same tricks got an autumn coat: jack-o'-lanterns, pumpkin heads and falling leaves, for Halloween and Thanksgiving. It's its own disk, `autumn/petscii-panic-autumn.d64`, built from the v05 programs, which stay as they are.
+
+### Costumes in 4×8 pixels
+
+Every object in the multicolor game is made of characters, and each character cell can show only four colours: black, light green, orange, and one colour of its own. That decides what each costume can be.
+
+- **The jack-o'-lantern.** The wall-nut became a big fat pumpkin with a green stalk and a carved face. Its own colour changed from white (the wall-nut's eyes) to yellow, so the face glows. It has the wall-nut's three damage stages: whole, cracked, and broken with chunks missing.
+- **Pumpkin heads.** The basic zombie's head is a small jack-o'-lantern, also glowing yellow.
+- **The leaf cap.** The peashooter's cap uses only the shared orange and green, so its own colour stays free for its mouth. There's no room above a glyph, so the peashooter moved down two pixel rows to make space: its stem is a row shorter, and the pea moved down too so it still comes out of the mouth.
+
+The menu's sprites have the same three colours plus their own, so the same art works there.
+
+### Leaves: Eyvind Ebsen's snow routine, turned into autumn
+
+The falling leaves are based on Eyvind Ebsen's snow routine. In the menu's lawn and the trailer it works the way his does: a grid of quarter-character positions, two per character cell each way, where each leaf falls if the spot below is free, slides diagonally if it isn't, and settles when it can't move. The settled leaves pile up on the grass. Each cell then shows one of 16 characters, one for every combination of leafy quarters. On top of that, a leaf sometimes flutters sideways as it falls, and the leaves are drawn only in empty cells, so they fall behind the plants and zombies.
+
+The games couldn't use that. The game finds out what's in each square by PEEKing the screen: a space means empty, 81 means a pea, anything else is a plant to eat. A leaf character on the lawn would have zombies stopping to eat leaves and peas refusing to fire. So in the games the leaves are sprites, which never touch the screen:
+
+- Seven multicolor sprites, stretched to double height, are each reused about five times down the screen by raster interrupts every 21 lines. That's more than a hundred leaves from seven sprites.
+- They fall in two layers at different speeds, and the whole field sways gently from side to side.
+- The seed cursor is sprite 0 and is never touched.
+- It all runs in the KERNAL interrupt, chained in front of the music player, and costs about a sixth of the CPU, so the BASIC game runs a little slower.
+
+Under the bottom lane, in the one row the game never reads, there's a fixed strip of fallen leaves.
+
+### Wind on the beat
+
+The leaves listen to the music. The leaf code watches the music player's note data, and every time a new drum note starts it sets off a gust: falling leaves blow down and to the right, and in the games the whole field slides right and then drifts back. With one SID the tune has no drum track, so the gusts follow the bass instead.
+
+The first version made each gust last half a second. The drums hit more often than that, so it was one endless gust and the leaves only ever moved sideways. Shorter gusts that push the leaves diagonally fixed it.
+
+### Fitting it in
+
+The leaf code sits just under the music player, from $8780 to $8EF4, and BASIC's top of memory moved down to $8700 to make room. It was about 100 bytes too big to start at $8800 like the Christmas snow did. So the leaf sprite graphics went in front of it, and the SYS addresses the BASIC programs use stayed the same. The sprites themselves live where the games' graphics can see them: in the RAM under the KERNAL ROM for the multicolor game, and in the cassette buffer for the PETSCII game.
+
+### The autumn trailer
+
+`T` on the menu plays the trailer's huge lane on a loop: a peashooter in its leaf cap, a jack-o'-lantern taking bites, pumpkin-headed zombies, and leaves fluttering down and piling up two rows deep on the grass. The scroller opens with "happy autumn from m0nde and petscii panic!" and wishes everyone a happy Halloween and a happy Thanksgiving. The greetings are in yellow, because the C64's orange comes out a dark brown on black. The trailer also plays in the browser on the itch page.
+
+### Thanks
+
+The falling leaves are based on the snow routine by Eyvind Ebsen. Thank you, Eyvind!
