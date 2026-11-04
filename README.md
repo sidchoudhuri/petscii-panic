@@ -93,10 +93,32 @@ With two SIDs the music starts at its lowest setting. With one SID, sound and mu
 - `devlog.md`: how the game was made.
 - `roadmap.md`: what's done and what's next.
 
+## Autumn edition
+
+`autumn/petscii-panic-autumn.d64` is PETSCII Panic! v05 for autumn, Halloween and Thanksgiving:
+
+- The wall-nut is a big fat jack-o'-lantern, the basic zombie has a jack-o'-lantern head and the peashooter wears a leaf cap, in the multicolor game, on the menu and in the trailer.
+- Falling leaves everywhere: in the menu's lawn, piling up on the grass, as multicolor sprites over both games, and a strip of leaf litter under the bottom lane.
+- Every drum hit (the bass with one SID) is a gust of wind that blows the leaves to the right.
+- The autumn trailer (T on the menu): the huge lane only, with the costumes and the leaves.
+
+The falling leaves are based on Eyvind Ebsen's snow routine.
+
+`autumn/src/` has the listings and the machine code source, and `autumn/prg/` the programs:
+
+| File | |
+| --- | --- |
+| `petsciipanic.bas` | the menu (loader) |
+| `panicmc.bas` | the game, multicolor graphics |
+| `panicpetscii.bas` | the game, original PETSCII |
+| `panicautumn.bas`, `panicautumn.asm` | the autumn trailer: a short BASIC start, then machine code at $0C00 |
+| `panicleaves.asm` | the leaves for the menu and the games, at $8780 |
+
 ## Credits
 
 - Design, code, graphics and music by m0nde.
 - Font copy trick by Eyvind Ebsen.
+- Falling leaves based on the snow routine by Eyvind Ebsen (autumn edition).
 
 ## License
 
