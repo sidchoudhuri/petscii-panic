@@ -184,3 +184,5 @@ The leaf code sits just under the music player, from $8780 to $8EF4, and BASIC's
 ### Thanks
 
 The falling leaves are based on the snow routine by Eyvind Ebsen. Thank you, Eyvind!
+
+The text of the autumn edition's itch.io page is kept in `autumn/itch-page.md`, as the model for the pages of future editions.

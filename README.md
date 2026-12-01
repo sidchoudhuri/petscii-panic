@@ -92,6 +92,7 @@ With two SIDs the music starts at its lowest setting. With one SID, sound and mu
   | `panicleaves.asm` | the falling leaves for the menu and the games, at $8780 |
 
 - `autumn/prg/`: those programs, ready to load. The music (`PANICMUSIC`) is the same as v05's, in `prg/`.
+- `autumn/itch-page.md`: the text of the itch.io page for the autumn edition, kept as a reference for future editions.
 - `sid/`: the music, *Backyard Panic* by m0nde, as `.sid` files for PAL and NTSC.
 - `devlog.md`: how the game was made, up to this edition.
 - `roadmap.md`: what's done and what's next.

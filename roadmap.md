@@ -19,6 +19,7 @@ The current release is **v05**. How each version got here is in `devlog.md`.
 - [x] Version numbers on the disk and every program (v01)
 - [x] Directory art in PETSCII Pit's style
 - [x] Playable at [m0n.de](https://m0n.de/?disk=petscii-panic)
+- [x] Autumn edition: jack-o'-lanterns, pumpkin heads, leaf caps, falling leaves with gusts on the drums, and an autumn trailer, also as a browser version for itch.io; its itch.io page text in `autumn/itch-page.md`
 
 ## Next
 
