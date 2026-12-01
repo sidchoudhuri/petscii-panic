@@ -103,6 +103,8 @@ With two SIDs the music starts at its lowest setting. With one SID, sound and mu
 
 The snow routine is by Eyvind Ebsen. Merry Christmas, Eyvind!
 
+`christmas/petscii-panic-xmas-browser.zip` is the Christmas trailer for playing in a web browser, as on itch.io: `index.html`, VICE.js (VICE 2.4 compiled to JavaScript, GPL v2, with its source notes in `vice-source/`) and a small disk with a start program, the music and the trailer. Click to start; **Q** quits and any key plays it again.
+
 `christmas/src/` has the listings and the machine code source, and `christmas/prg/` the programs:
 
 | File | |

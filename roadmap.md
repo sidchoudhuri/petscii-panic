@@ -19,6 +19,7 @@ The current release is **v05**. How each version got here is in `devlog.md`.
 - [x] Version numbers on the disk and every program (v01)
 - [x] Directory art in PETSCII Pit's style
 - [x] Playable at [m0n.de](https://m0n.de/?disk=petscii-panic)
+- [x] Christmas edition: Santa hats, snow in the menu and both games, and a Christmas trailer with snow bursts on the drums, also as a browser version for itch.io
 
 ## Next
 

@@ -137,3 +137,15 @@ From v01 every release carries its version, as in PETSCII Pit: the disk ID is th
 - The games and demos still run on their own and load the music themselves. The glyph showcase and the trailers need the menu run first.
 
 What's next is in `roadmap.md`.
+
+---
+
+## 2026-12-01: the Christmas edition, and its trailer in the browser
+
+The Christmas edition is its own disk, `christmas/petscii-panic-xmas.d64`, built from the v05 programs:
+
+- **Santa hats** on the peashooter, the wall-nut and the basic zombie. In the multicolor game each character cell can show only black, light green, orange and one colour of its own, so the hats there are orange with a white brim and pom-pom; on the menu the peashooter's hat is red, drawn as characters over its sprite.
+- **Snow**, based on Eyvind Ebsen's snow routine. On the menu and in the trailer it falls behind the characters and settles on the grass. The games read the screen to see what is in each square, so there the snow is made of sprites, reused down the screen by raster interrupts, with a snow drift under the bottom lane.
+- **The Christmas trailer** plays the huge lane with the hats and the snow, and every drum hit (the bass with one SID) sends a burst of extra flakes. The scroller wishes a merry Christmas to Eyvind Ebsen and his awesome snow effect.
+
+The trailer also plays in a web browser: `christmas/petscii-panic-xmas-browser.zip` holds VICE.js, the page that starts it, and a small disk with a start program, the music and the trailer, ready to upload to itch.io as a browser game.
